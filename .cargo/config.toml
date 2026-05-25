@@ -1,0 +1,9 @@
+[build]
+target = "avr-none"
+rustflags = ["-C", "target-cpu=atmega328p"]
+
+[target.'cfg(target_arch = "avr")']
+runner = "ravedude -cb 115200 -P /dev/ttyACM0"
+
+[unstable]
+build-std = ["core"]
